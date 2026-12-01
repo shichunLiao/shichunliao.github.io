@@ -220,6 +220,15 @@ summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gallery figcaption b{display:block;color:var(--ink);font-size:14px}
 @media (max-width:880px){.mode-panel{grid-template-columns:minmax(0,1fr)}.gallery.three{grid-template-columns:minmax(0,1fr)}.flow figure{flex-basis:62%}}
+
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.fgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.fcard .fmedia{background:#EFE9DD;aspect-ratio:520/368;display:grid;place-items:center}
+.fcard .fmedia video{width:100%;height:100%!important;object-fit:contain;display:block}
+.fcard h4{margin:14px 16px 0;font-size:17px}
+.fcard p{margin:6px 16px 16px;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:880px){.fgrid,.fgrid.two{grid-template-columns:minmax(0,1fr)}}
 /* robust media sizing (iOS Safari) */
 .vis img,.vis video,.gallery img,.gallery video{height:auto!important;max-width:100%}
 .vis.duo{align-items:start}
@@ -339,15 +348,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <p class="caps">左起：新增与删除 · 拖动排序 · 分页与分类</p>
 
     <!-- 4 截图 -->
-    <div class="row flip">
-      <div class="txt">
-        <p class="num">04 · 截图与剪贴板</p>
-        <h3>截图：按下去，画面就停住</h3>
-        <p>按 <kbd>⌘1</kbd>，屏幕立刻冻结。拖一块区域、点一个窗口，或者整个屏幕都行，也能录屏。截完可以标注、辨识图里的文字直接复制，也可以把它钉在屏幕上，边看边做。</p>
-        <p>按 <kbd>⌘2</kbd> 打开剪贴板记录：复制过的文字、链接、图片都留着，可以搜索、筛选、拖出拖入，点一下就重新复制。密码工具里的内容会自动略过。</p>
-      </div>
-      <div class="vis duo"><video class="clip" data-name="capture.mp4" poster="media/capture.jpg" width="520" height="371" muted loop playsinline preload="none" aria-label="截图后的预览卡片，有标注和钉在屏幕上两个按钮"></video><video class="clip" data-name="pin.mp4" poster="media/pin.jpg" width="520" height="455" muted loop playsinline preload="none" aria-label="把截图钉在屏幕上"></video></div>
+    <div class="rl-head">
+      <p class="num">04 · 截图与剪贴板</p>
+      <h3>截图、标注、文字提取、录屏，一个快捷键全包</h3>
+      <p>不用再开好几个工具。截下来的东西可以马上标注、提取文字、钉在屏幕上对照，或录成一段影片；复制过的内容也都替你留着。</p>
     </div>
+    <div class="fgrid"><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-freeze.mp4" poster="media/cap-freeze.jpg" width="520" height="368" muted loop playsinline preload="none" aria-label="按下去，画面就停住"></video></div><h4>按下去，画面就停住</h4><p>按 <kbd>⌘1</kbd>，屏幕立刻冻结，不会错过一闪而过的画面。拖一块区域就截下来。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-window.mp4" poster="media/cap-window.jpg" width="520" height="388" muted loop playsinline preload="none" aria-label="点一下，截整个窗口"></video></div><h4>点一下，截整个窗口</h4><p>鼠标移到窗口上会自动吸附，点一下就截下整个窗口，边缘干净整齐。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-annotate.mp4" poster="media/cap-annotate.jpg" width="520" height="354" muted loop playsinline preload="none" aria-label="标注"></video></div><h4>标注</h4><p>框、箭头、文字等工具，几笔就把重点标清楚，标好可以直接钉在屏幕上。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-ocr.mp4" poster="media/cap-ocr.jpg" width="520" height="303" muted loop playsinline preload="none" aria-label="文字提取（OCR）"></video></div><h4>文字提取（OCR）</h4><p>截图里的文字可以直接框选、复制，中文英文都认得。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-record.mp4" poster="media/cap-record.jpg" width="520" height="307" muted loop playsinline preload="none" aria-label="录屏"></video></div><h4>录屏</h4><p>从截图工具栏选「录影」，录下一段操作；停止后在剪贴板记录里就找得到。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="cap-history.mp4" poster="media/cap-history.jpg" width="520" height="363" muted loop playsinline preload="none" aria-label="截图历史"></video></div><h4>截图历史</h4><p>所有截图和录屏都在仪表板的「截图与剪贴板」里按时间排好，随时找回来。</p></article></div>
+    <h3 class="sub-h">剪贴板记录</h3>
+    <div class="fgrid two"><article class="fcard"><div class="fmedia"><video class="clip" data-name="clip-search.mp4" poster="media/clip-search.jpg" width="520" height="307" muted loop playsinline preload="none" aria-label="复制过的都留着"></video></div><h4>复制过的都留着</h4><p>按 <kbd>⌘2</kbd> 打开剪贴板记录：文字、链接、图片分开标示，可以搜索、筛选。密码工具里的内容会自动略过。</p></article><article class="fcard"><div class="fmedia"><video class="clip" data-name="clip-drag.mp4" poster="media/clip-drag.jpg" width="520" height="307" muted loop playsinline preload="none" aria-label="点一下重新复制，拖出去就能用"></video></div><h4>点一下重新复制，拖出去就能用</h4><p>点任一笔就重新复制；图片直接拖进别的 App。</p></article></div>
+    <p class="caps" style="text-align:left">演示里被截图的「周末植物市集」是虚构的示范网页。</p>
 
     <!-- 5 节奏实验室 -->
     <div class="rl-head">
