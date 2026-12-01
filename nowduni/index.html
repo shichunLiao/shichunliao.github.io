@@ -101,8 +101,9 @@ kbd{font-family:var(--mono);font-size:13px;background:var(--card);border:1px sol
 .vis{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px -30px var(--shadow)}
 .vis.pad{padding:18px;display:grid;place-items:center}
 .vis.dark{background:#1E2A33;border-color:transparent}
+.vis > video{width:100%;display:block}
 .vis.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#1E2A33;border-color:transparent;align-items:center}
-.vis.duo img{border-radius:10px}
+.vis.duo img,.vis.duo video{border-radius:10px;width:100%}
 
 /* quick add demo */
 .qa{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;padding:10px 6px}
@@ -172,7 +173,7 @@ summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .caps{margin-top:10px;font-size:13px;color:var(--ink-2);text-align:right}
 .vis.gifs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;background:#1E2A33;border-color:transparent;align-items:start}
 .vis.gifs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.vis.gifs img{border-radius:10px;width:100%;height:auto}
+.vis.gifs img,.vis.gifs video{border-radius:10px;width:100%;height:auto}
 .vis.gifs img.wide{grid-column:auto;align-self:center}
 .vis.stack{display:flex;flex-direction:column;gap:10px;padding:10px}
 .vis.stack img{border-radius:10px}
@@ -190,9 +191,9 @@ summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .vis.duo{align-items:start}
 @media (max-width:880px){
   .vis.gifs.three,.vis.gifs.two{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:10px}
-  .vis.gifs.three img,.vis.gifs.two img{flex:0 0 62%;width:62%;scroll-snap-align:center}
+  .vis.gifs.three img,.vis.gifs.two img,.vis.gifs.three video,.vis.gifs.two video{flex:0 0 62%;width:62%;scroll-snap-align:center}
   .vis.gifs:not(.two):not(.three){grid-template-columns:minmax(0,1fr)}
-  .vis.gifs:not(.two):not(.three) img{max-width:300px;margin:0 auto}
+  .vis.gifs:not(.two):not(.three) img,.vis.gifs:not(.two):not(.three) video{max-width:300px;margin:0 auto}
   .vis.duo{grid-template-columns:minmax(0,1fr)}
   .hero .stage{aspect-ratio:4/5}
   .panel{right:16px;top:104px;width:calc(100% - 32px)}
@@ -273,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>小球常驻桌面最上层，不占 Dock 和任务栏。鼠标停 0.2 秒就展开待办面板，移开 0.5 秒自动收起，收起后变成半透明，透明度可以调。</p>
         <ul class="ticks"><li>外圈是今天的完成进度，一眼就知道还剩多少</li><li>拖到屏幕任何位置，靠近边缘会自动吸附；面板总是往屏幕中间展开</li><li>切换桌面或全屏 App 时先隐藏、切换完再淡入，不会横越屏幕</li><li>需要时可以把面板固定展开</li></ul>
       </div>
-      <div class="vis gifs two"><img src="media/ball.gif" alt="小球展开成待办面板，再收起" width="520" height="666" loading="lazy"><img src="media/drag.gif" alt="拖动小球并吸附到屏幕边缘" width="520" height="286" loading="lazy"></div>
+      <div class="vis gifs two"><video class="clip" data-name="ball.mp4" poster="media/ball.jpg" width="520" height="666" muted loop playsinline preload="none" aria-label="小球展开成待办面板，再收起"></video><video class="clip" data-name="drag.mp4" poster="media/drag.jpg" width="520" height="286" muted loop playsinline preload="none" aria-label="拖动小球并吸附到屏幕边缘"></video></div>
     </div>
 
     <!-- 2 现在这一件 -->
@@ -284,7 +285,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>在任一件待办上按 ◎，或右键选“设为现在这一件”。同时只会有一件。收起时，小球旁出现一条标签，直接在标签上打勾就完成；不小心点到，0.8 秒内再点一次就能反悔。点标签会展开清单，并滚到那件待办。</p>
         <ul class="ticks"><li>那件待办完成、取消或删除时，标签自动清掉</li><li>重新打开 App 还在，备份也会带着它</li></ul>
       </div>
-      <div class="vis dark"><img src="media/now.gif" alt="现在这一件的标签：打勾完成，再点一次反悔" width="520" height="160" loading="lazy"></div>
+      <div class="vis dark"><video class="clip" data-name="now.mp4" poster="media/now.jpg" width="520" height="160" muted loop playsinline preload="none" aria-label="现在这一件的标签：打勾完成，再点一次反悔"></video></div>
     </div>
 
     <!-- 3 待办 -->
@@ -299,7 +300,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
           <div class="parsed" id="qaTags"></div>
         </div>
       </div>
-      <div class="vis gifs three"><img src="media/add.gif" alt="新增与删除待办" width="520" height="830" loading="lazy"><img src="media/sort.gif" alt="拖动排序" width="520" height="830" loading="lazy"><img src="media/cats.gif" alt="分页与分类选单" width="520" height="830" loading="lazy"></div>
+      <div class="vis gifs three"><video class="clip" data-name="add.mp4" poster="media/add.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="新增与删除待办"></video><video class="clip" data-name="sort.mp4" poster="media/sort.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="拖动排序"></video><video class="clip" data-name="cats.mp4" poster="media/cats.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="分页与分类选单"></video></div>
     </div>
     <p class="caps">左起：新增与删除 · 拖动排序 · 分页与分类</p>
 
@@ -311,7 +312,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>按 <kbd>⌘1</kbd>，屏幕立刻冻结。拖一块区域、点一个窗口，或者整个屏幕都行，也能录屏。截完可以标注、辨识图里的文字直接复制，也可以把它钉在屏幕上，边看边做。</p>
         <p>按 <kbd>⌘2</kbd> 打开剪贴板记录：复制过的文字、链接、图片都留着，可以搜索、筛选、拖出拖入，点一下就重新复制。密码工具里的内容会自动略过。</p>
       </div>
-      <div class="vis duo"><img src="media/capture.gif" alt="截图后的预览卡片，有标注和钉在屏幕上两个按钮" width="520" height="371" loading="lazy"><img src="media/pin.gif" alt="把截图钉在屏幕上" width="520" height="455" loading="lazy"></div>
+      <div class="vis duo"><video class="clip" data-name="capture.mp4" poster="media/capture.jpg" width="520" height="371" muted loop playsinline preload="none" aria-label="截图后的预览卡片，有标注和钉在屏幕上两个按钮"></video><video class="clip" data-name="pin.mp4" poster="media/pin.jpg" width="520" height="455" muted loop playsinline preload="none" aria-label="把截图钉在屏幕上"></video></div>
     </div>
 
     <!-- 5 节奏实验室 -->
@@ -322,14 +323,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>不只是番茄钟。先选一种节奏：深度创作者、极简执行者，或你自己编的节奏。开始前写下今天最重要的一件事和打算投入多久；专注时小球显示剩余分钟，也可以进入全屏的沉浸模式；结束后给这段专注打分、记下状态。</p>
         <ul class="ticks"><li>自由时间到了，会有一个小小的庆祝</li><li>每周回顾：专注了几小时、平均体验分、最适合你的节奏</li><li>结束时发通知；专注中截图照常可用</li></ul>
       </div>
-      <div class="vis gifs two"><img src="media/rhythm.gif" alt="开始专注并进入沉浸模式" width="520" height="830" loading="lazy"><img src="media/free.gif" alt="自由时间的庆祝动画" width="520" height="830" loading="lazy"></div>
+      <div class="vis gifs two"><video class="clip" data-name="rhythm.mp4" poster="media/rhythm.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="开始专注并进入沉浸模式"></video><video class="clip" data-name="free.mp4" poster="media/free.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="自由时间的庆祝动画"></video></div>
     </div>
     <div class="row flip">
       <div class="txt">
         <h3>设计理想的一天，排进日历</h3>
         <p>用节奏编辑器调整每段专注和休息的长度，拼出“我的理想一天”。一键排进这周的日历；Nowduni 也会根据你的状态和适合度，建议怎么组合不同的节奏。</p>
       </div>
-      <div class="vis stack"><img src="media/rl2_editor.jpg" alt="节奏编辑器：设计理想的一天" width="1400" height="844" loading="lazy"><img src="media/rl2_week.jpg" alt="把节奏排进一周的日历" width="1400" height="844" loading="lazy"></div>
+      <div class="vis stack"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/rl2_editor.jpg" onerror="this.onerror=null;this.src='media/rl2_editor.jpg'" alt="节奏编辑器：设计理想的一天" width="1400" height="844" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/rl2_week.jpg" onerror="this.onerror=null;this.src='media/rl2_week.jpg'" alt="把节奏排进一周的日历" width="1400" height="844" loading="lazy"></div>
     </div>
 
     <!-- 6 仪表板 -->
@@ -340,17 +341,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>按 <kbd>⌥⌘D</kbd> 打开大窗口。总览把今天的进度、现在这一件、接下来的提醒、本周专注和最近截图放在同一屏；另有待办、日历、节奏、截图与剪贴板、统计和设置，一共七页。</p>
         <ul class="ticks"><li>和小面板实时同步：在面板改了什么，仪表板马上亮一下</li><li>日历里的待办拖一下就改好日期和时间</li><li>看板视图可以拖动卡片，切换详情</li><li>统计图表会随数据生长</li></ul>
       </div>
-      <div class="vis"><img src="media/nd_dash_overview.jpg" alt="仪表板总览页" width="1600" height="1000" loading="lazy"></div>
+      <div class="vis"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/nd_dash_overview.jpg" onerror="this.onerror=null;this.src='media/nd_dash_overview.jpg'" alt="仪表板总览页" width="1600" height="1000" loading="lazy"></div>
     </div>
     <div class="gallery four">
-      <figure><img src="media/dashswitch.gif" alt="仪表板切换页面" width="520" height="333" loading="lazy"><figcaption>切换页面</figcaption></figure>
-      <figure><img src="media/caldrag.gif" alt="日历拖动改日期" width="520" height="333" loading="lazy"><figcaption>日历拖动改日期</figcaption></figure>
-      <figure><img src="media/board.gif" alt="看板拖动与详情切换" width="520" height="333" loading="lazy"><figcaption>看板拖动与详情</figcaption></figure>
-      <figure><img src="media/charts.gif" alt="统计图表生长动画" width="520" height="333" loading="lazy"><figcaption>统计图表</figcaption></figure>
+      <figure><video class="clip" data-name="dashswitch.mp4" poster="media/dashswitch.jpg" width="520" height="333" muted loop playsinline preload="none" aria-label="仪表板切换页面"></video><figcaption>切换页面</figcaption></figure>
+      <figure><video class="clip" data-name="caldrag.mp4" poster="media/caldrag.jpg" width="520" height="333" muted loop playsinline preload="none" aria-label="日历拖动改日期"></video><figcaption>日历拖动改日期</figcaption></figure>
+      <figure><video class="clip" data-name="board.mp4" poster="media/board.jpg" width="520" height="333" muted loop playsinline preload="none" aria-label="看板拖动与详情切换"></video><figcaption>看板拖动与详情</figcaption></figure>
+      <figure><video class="clip" data-name="charts.mp4" poster="media/charts.jpg" width="520" height="333" muted loop playsinline preload="none" aria-label="统计图表生长动画"></video><figcaption>统计图表</figcaption></figure>
     </div>
     <div class="row" style="margin-top:28px">
       <div class="txt"><h3>面板和仪表板，永远一致</h3><p>两边是同一份资料。在小面板打勾，仪表板上对应的那件会高亮一下，告诉你它变了。</p></div>
-      <div class="vis"><img src="media/live.gif" alt="在面板打勾后仪表板对应项目高亮" width="520" height="402" loading="lazy"></div>
+      <div class="vis"><video class="clip" data-name="live.mp4" poster="media/live.jpg" width="520" height="402" muted loop playsinline preload="none" aria-label="在面板打勾后仪表板对应项目高亮"></video></div>
     </div>
 
     <!-- 7 小组件 -->
@@ -361,13 +362,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>不用打开 App，在桌面上就能打勾、开始专注、把逾期的事延到明天、重新复制剪贴板里的内容。小组件分五类，深浅色跟着系统走：</p>
         <ul class="ticks"><li><b>节奏</b>：专注中、今日节奏、本周节奏</li><li><b>时间</b>：接下来（含系统日历）、本周一览</li><li><b>清单</b>：现在这一件、今天、单一分类、已逾期、等待中</li><li><b>成就</b>：连续完成、完成墙、今天做完了</li><li><b>截图与剪贴板</b>：最近截图、剪贴板</li></ul>
       </div>
-      <div class="vis"><img src="media/nd_rhythm.jpg" alt="节奏类小组件" width="1400" height="1089" loading="lazy"></div>
+      <div class="vis"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/nd_rhythm.jpg" onerror="this.onerror=null;this.src='media/nd_rhythm.jpg'" alt="节奏类小组件" width="1400" height="1089" loading="lazy"></div>
     </div>
     <div class="gallery two">
-      <figure><video src="media/w-tick.mp4" autoplay muted loop playsinline preload="metadata" aria-label="在分类小组件上直接打勾"></video><figcaption>在小组件上直接打勾</figcaption></figure>
-      <figure><video src="media/w-postpone.mp4" autoplay muted loop playsinline preload="metadata" aria-label="把逾期的事延到明天"></video><figcaption>逾期的事，一键延到明天</figcaption></figure>
-      <figure><img src="media/w_lists.jpg" alt="分类、本周一览、已逾期、等待中小组件" width="1400" height="1381" loading="lazy"><figcaption>分类、本周一览、已逾期、等待中</figcaption></figure>
-      <figure><img src="media/achieve.jpg" alt="连续完成、完成墙、最近截图与剪贴板小组件" width="1180" height="1400" loading="lazy"><figcaption>连续完成、完成墙、截图与剪贴板</figcaption></figure>
+      <figure><video class="clip" data-name="w-tick.mp4" poster="media/w-tick.jpg" muted loop playsinline preload="none" aria-label="在分类小组件上直接打勾"></video><figcaption>在小组件上直接打勾</figcaption></figure>
+      <figure><video class="clip" data-name="w-postpone.mp4" poster="media/w-postpone.jpg" muted loop playsinline preload="none" aria-label="把逾期的事延到明天"></video><figcaption>逾期的事，一键延到明天</figcaption></figure>
+      <figure><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/w_lists.jpg" onerror="this.onerror=null;this.src='media/w_lists.jpg'" alt="分类、本周一览、已逾期、等待中小组件" width="1400" height="1381" loading="lazy"><figcaption>分类、本周一览、已逾期、等待中</figcaption></figure>
+      <figure><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/achieve.jpg" onerror="this.onerror=null;this.src='media/achieve.jpg'" alt="连续完成、完成墙、最近截图与剪贴板小组件" width="1180" height="1400" loading="lazy"><figcaption>连续完成、完成墙、截图与剪贴板</figcaption></figure>
     </div>
 
     <!-- 8 同步 -->
@@ -378,7 +379,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>选“坚果云”后只要三步：打开网页生成应用密码、填账号和密码、按连接。同步文件夹自动建好，出错时用白话告诉你怎么修。也支持其他 WebDAV 和本机文件夹。</p>
         <ul class="ticks"><li>另一台电脑贴上一段设置码就能加入，设置码里不含密码</li><li>两台同时改同一件，会逐个字段合并，不会互相覆盖</li><li>密码加密保存，不写进任何记录</li></ul>
       </div>
-      <div class="vis stack"><img src="media/nd_sync_step2.jpg" alt="坚果云绑定第 2 步" width="1400" height="844" loading="lazy"><img src="media/invite.jpg" alt="在另一台设备加入的设置码" width="1400" height="844" loading="lazy"></div>
+      <div class="vis stack"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/nd_sync_step2.jpg" onerror="this.onerror=null;this.src='media/nd_sync_step2.jpg'" alt="坚果云绑定第 2 步" width="1400" height="844" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/invite.jpg" onerror="this.onerror=null;this.src='media/invite.jpg'" alt="在另一台设备加入的设置码" width="1400" height="844" loading="lazy"></div>
     </div>
 
     <!-- 9 引导与设置 -->
@@ -389,7 +390,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>首次启动有一段简短的引导，带你认识小球、现在这一件和快捷键，顺便开好需要的权限。设置里的开关和分段按钮都有回弹手感；动画可以选完整、精简或关闭，也会遵守系统的“减少动态效果”。</p>
         <ul class="ticks"><li>简体、繁体、英文界面</li><li>每天自动备份，旧版 Todo Widget 的资料会自动搬过来</li><li>订阅 ICS 日历，也能把待办截止日导出成 .ics</li></ul>
       </div>
-      <div class="vis gifs two"><img src="media/onboarding.gif" alt="首次启动引导" width="520" height="666" loading="lazy"><img src="media/settings.gif" alt="设置开关与分段控制" width="520" height="830" loading="lazy"></div>
+      <div class="vis gifs two"><video class="clip" data-name="onboarding.mp4" poster="media/onboarding.jpg" width="520" height="666" muted loop playsinline preload="none" aria-label="首次启动引导"></video><video class="clip" data-name="settings.mp4" poster="media/settings.jpg" width="520" height="830" muted loop playsinline preload="none" aria-label="设置开关与分段控制"></video></div>
     </div>
 
     <!-- 10 主题 -->
@@ -415,7 +416,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
         <p>用 Kotlin 和 Jetpack Compose 原生开发的 Android 版：今天、待办、滑动完成或延后、重复任务、提醒通知、从其他 App 分享成待办、快速设置磁贴。排版简洁大方，同时保留 Android 的操作习惯；也有点阵主题。</p>
         <p class="note">Android 版正在小米手机上实机测试，之后开放下载。</p>
       </div>
-      <div class="vis"><img src="media/nd_and_family.jpg" alt="电脑和 Android 手机上的 Nowduni" width="1600" height="1000" loading="lazy"></div>
+      <div class="vis"><img src="https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/nd_and_family.jpg" onerror="this.onerror=null;this.src='media/nd_and_family.jpg'" alt="电脑和 Android 手机上的 Nowduni" width="1600" height="1000" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -533,6 +534,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   }
   function showTags(d){d.tags.forEach(([x,cl],i)=>{const s=document.createElement('span');s.className='tag '+cl;s.textContent=x;s.style.animationDelay=(i*120)+'ms';qg.appendChild(s)})}
   run();
+})();
+</script>
+
+<script>
+(()=>{
+  const CDN='https://cdn.jsdelivr.net/gh/shichunLiao/shichunliao.github.io@main/nowduni/media/', LOCAL='media/';
+  const vids=[...document.querySelectorAll('video.clip')];
+  const load=v=>{ if(v.dataset.loaded) return; v.dataset.loaded='1';
+    v.addEventListener('error',()=>{ if(!v.dataset.fb){ v.dataset.fb='1'; v.src=LOCAL+v.dataset.name; v.play().catch(()=>{}); } },{once:false});
+    v.src=CDN+v.dataset.name; };
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)){ vids.forEach(v=>{load(v); if(!reduce) v.play().catch(()=>{});}); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+    if(e.isIntersecting){ load(v); if(!reduce) v.play().catch(()=>{}); } else { v.pause(); } }),{rootMargin:'300px 0px'});
+  vids.forEach(v=>io.observe(v));
 })();
 </script>
 </body>
